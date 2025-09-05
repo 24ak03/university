@@ -2,7 +2,6 @@ import React from "react";
 import "./App.css";
 
 import { Toaster } from "./components/ui/toaster";
-import { createRoot } from "react-dom/client";
 import { Toaster as Sonner } from "./components/ui/sonner";
 import { TooltipProvider } from "./components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -44,12 +43,3 @@ function App() {
 }
 
 export default App;
-
-const mount = document.getElementById("root");
-if (mount) {
-  // Store root on window to avoid creating multiple roots during HMR
-  if (!window.__REACT_ROOT__) {
-    window.__REACT_ROOT__ = createRoot(mount);
-  }
-  window.__REACT_ROOT__.render(<App />);
-}
